@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happy Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <audio id="bg-music" src="music/music.mp3" loop></audio>
+
+  <!-- 1. AMPLOP -->
+  <section class="screen active" id="screen-envelope">
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+      <button class="seal" onclick="openEnvelope()" aria-label="Buka amplop">
+        <span class="heart">&#10084;</span>
+        <span class="seal-text">Open me!</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 2. KARTU FOTO -->
+  <section class="screen" id="screen-cover">
+    <div class="card">
+      <img class="cover-photo" id="cover-photo" alt="Foto utama">
+      <p class="small" id="cover-date"></p>
+      <h1 id="cover-title"></h1>
+      <a href="#" class="link" onclick="goToScreen('screen-calendar'); return false;">Please Click here!</a>
+    </div>
+  </section>
+
+  <!-- 3. KALENDER -->
+  <section class="screen" id="screen-calendar">
+    <div class="card">
+      <p class="caps" id="cal-heading"></p>
+      <h2 class="month" id="cal-month"></h2>
+      <div class="cal-grid" id="cal-grid"></div>
+      <p class="hint" id="cal-hint"></p>
+    </div>
+  </section>
+
+  <!-- 4. PILIHAN HADIAH -->
+  <section class="screen" id="screen-gifts">
+    <div class="card">
+      <h2>These are</h2>
+      <div class="gifts">
+        <button class="gift" onclick="goToScreen('screen-message')">
+          <span class="emoji">&#128140;</span><span>message</span>
+        </button>
+        <button class="gift" onclick="goToScreen('screen-cake')">
+          <span class="emoji">&#127856;</span><span>cake</span>
+        </button>
+        <button class="gift" onclick="goToScreen('screen-wish')">
+          <span class="emoji">&#127873;</span><span>something</span>
+        </button>
+      </div>
+      <p class="bold" id="gifts-caption"></p>
+    </div>
+  </section>
+
+  <!-- 5. SURAT -->
+  <section class="screen" id="screen-message">
+    <div class="card">
+      <h2 id="letter-title"></h2>
+      <p class="letter" id="letter-body"></p>
+      <a href="#" class="link" onclick="goToScreen('screen-gifts'); return false;">Back to Gifts</a>
+    </div>
+  </section>
+
+  <!-- 6. KUE + 4 FOTO -->
+  <section class="screen" id="screen-cake">
+    <div class="card">
+      <h2 id="cake-title"></h2>
+      <div class="photo-grid" id="photo-grid"></div>
+      <p class="caption" id="cake-caption"></p>
+      <a href="#" class="link" onclick="goToScreen('screen-gifts'); return false;">Back to Gifts</a>
+    </div>
+  </section>
+
+  <!-- 7. HARAPAN -->
+  <section class="screen" id="screen-wish">
+    <div class="card">
+      <h2 id="wish-title"></h2>
+      <p id="wish-sub"></p>
+      <div class="wish-row">
+        <textarea id="user-wish" rows="2" placeholder="I wish for..."></textarea>
+        <button class="btn" onclick="submitWish()">Send Wish &#10084;</button>
+      </div>
+      <p class="confirmation" id="wish-confirmation"></p>
+      <a href="#" class="link" onclick="goToScreen('screen-gifts'); return false;">Back to Gifts</a>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
